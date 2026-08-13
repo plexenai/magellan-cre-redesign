@@ -1419,7 +1419,7 @@ textarea:focus {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: saturate(0.96) contrast(1.02) brightness(1.02);
+  filter: saturate(0.92) contrast(1.08) brightness(0.9);
   opacity: 0;
   transform: none;
   transition: opacity 1.7s ease;
@@ -1451,8 +1451,8 @@ textarea:focus {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(245, 245, 247, 0.99) 0%, rgba(245, 245, 247, 0.94) 35%, rgba(245, 245, 247, 0.68) 56%, rgba(245, 245, 247, 0.14) 78%, rgba(245, 245, 247, 0) 100%),
-    linear-gradient(180deg, rgba(245, 245, 247, 0.08), rgba(245, 245, 247, 0.24));
+    linear-gradient(90deg, rgba(8, 17, 38, 0.98) 0%, rgba(8, 17, 38, 0.94) 38%, rgba(8, 17, 38, 0.76) 54%, rgba(8, 17, 38, 0.2) 74%, rgba(8, 17, 38, 0) 100%),
+    linear-gradient(180deg, rgba(8, 17, 38, 0.08), rgba(8, 17, 38, 0.2));
 }
 
 .hero-panel {
@@ -1468,7 +1468,7 @@ textarea:focus {
   padding: calc(var(--header-height) + clamp(48px, 7vw, 88px)) var(--pad-x) clamp(72px, 9vw, 112px);
   max-width: var(--container);
   background: transparent;
-  color: var(--ink);
+  color: var(--white);
 }
 
 .hero-panel::before {
@@ -1482,7 +1482,7 @@ textarea:focus {
 }
 
 .hero-panel .eyebrow {
-  color: var(--brass-dark);
+  color: var(--gold);
 }
 
 .hero-panel .eyebrow::before {
@@ -1497,20 +1497,20 @@ textarea:focus {
 }
 
 .hero-panel h1 em {
-  color: var(--brass);
+  color: var(--gold);
 }
 
 
 .hero-panel .lede {
   max-width: 670px;
-  color: var(--text);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .hero .button.ghost {
-  background: rgba(255, 255, 255, 0.76);
-  border-color: #d2d2d7;
-  color: var(--ink);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.58);
+  color: var(--white);
+  backdrop-filter: none;
 }
 
 .hero .button.ghost:hover {
@@ -1525,7 +1525,7 @@ textarea:focus {
   margin: 2px 0 4px;
   padding-left: 18px;
   border-left: 2px solid var(--gold);
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.92);
   font-family: var(--serif);
   font-size: clamp(1.02rem, 1.8vw, 1.25rem);
   line-height: 1.45;
@@ -1539,16 +1539,16 @@ textarea:focus {
   max-width: 100%;
   margin-top: clamp(42px, 5vw, 62px);
   padding: 24px 28px;
-  border: 1px solid rgba(0, 113, 227, 0.18);
-  border-left: 4px solid var(--brass);
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 4px solid var(--gold);
+  background: rgba(8, 17, 38, 0.88);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+  backdrop-filter: none;
 }
 
 .hero-stats strong {
   display: block;
-  color: var(--brass-dark);
+  color: var(--gold);
   font-family: var(--serif);
   font-size: clamp(1.45rem, 2.4vw, 2rem);
   line-height: 1;
@@ -1557,7 +1557,7 @@ textarea:focus {
 .hero-stats span {
   display: block;
   margin-top: 8px;
-  color: var(--text);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.15em;
@@ -2775,8 +2775,7 @@ textarea:focus {
 
   .hero-media-shade {
     background:
-      linear-gradient(180deg, rgba(245, 245, 247, 0.95), rgba(245, 245, 247, 0.8) 48%, rgba(245, 245, 247, 0.96)),
-      linear-gradient(135deg, rgba(0, 113, 227, 0.08), transparent 52%);
+      linear-gradient(180deg, rgba(8, 17, 38, 0.94) 0%, rgba(8, 17, 38, 0.82) 48%, rgba(8, 17, 38, 0.96) 100%);
   }
 
   .hero-stats {
