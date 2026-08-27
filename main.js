@@ -104,4 +104,17 @@
       }
     });
   }
+
+  // Resource preview: validate the form, then open the fillable checklist.
+  // Lead delivery is intentionally connected only after the client approves its destination.
+  var resourceForm = document.querySelector("[data-resource-form]");
+  if (resourceForm) {
+    resourceForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!resourceForm.reportValidity()) return;
+      var status = resourceForm.querySelector(".resource-form-status");
+      if (status) status.textContent = "Your checklist is ready.";
+      window.open("output/pdf/commercial-property-sale-readiness-checklist.pdf", "_blank", "noopener");
+    });
+  }
 })();
