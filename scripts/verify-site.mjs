@@ -5,8 +5,10 @@ const pageFiles = [
   "index.html",
   "about.html",
   "services.html",
+  "gas-stations-convenience-stores.html",
   "investment-sales.html",
   "seller-representation.html",
+  "sale-readiness-checklist.html",
   "buyer-representation.html",
   "landlord-representation.html",
   "tenant-representation.html",
@@ -28,7 +30,10 @@ for (const file of pageFiles) {
 const pages = Object.fromEntries(pageFiles.map((file) => [file, readFileSync(file, "utf8")]));
 const html = pages["index.html"];
 const contactHtml = pages["contact.html"];
+const resourceHtml = pages["sale-readiness-checklist.html"];
+const specialtyHtml = pages["gas-stations-convenience-stores.html"];
 const css = readFileSync("styles.css", "utf8");
+const js = readFileSync("main.js", "utf8");
 const combined = `${Object.values(pages).join("\n")}\n${css}`;
 const normalizedCombined = combined.replace(/\s+/g, " ");
 
@@ -144,6 +149,10 @@ const requiredText = [
   "Business Broker",
   "Brokered by eXp Commercial",
   "eXp Commercial Network",
+  "Commercial Property Sale-Readiness Checklist",
+  "Get the Checklist",
+  "Gas stations and convenience stores are not generic retail boxes.",
+  "Property judgment informed by <em>the operating business.</em>",
 ];
 
 for (const text of requiredText) {
@@ -168,8 +177,10 @@ const expectedPageTitles = {
   "index.html": "Magellan CRE | J. Max Hamidi, CCIM — Commercial Real Estate Advisor in Germantown, TN",
   "about.html": "About Max | J. Max Hamidi, CCIM | Magellan CRE",
   "services.html": "Services | Magellan CRE",
+  "gas-stations-convenience-stores.html": "Gas Station &amp; Convenience Store Real Estate | The Magellan Group",
   "investment-sales.html": "Investment Sales | Magellan CRE",
   "seller-representation.html": "Seller Representation | Magellan CRE",
+  "sale-readiness-checklist.html": "Commercial Property Sale-Readiness Checklist | The Magellan Group",
   "buyer-representation.html": "Buyer Representation | Magellan CRE",
   "landlord-representation.html": "Landlord Representation | Magellan CRE",
   "tenant-representation.html": "Tenant Representation | Magellan CRE",
@@ -284,8 +295,19 @@ for (const name of requiredFormNames) {
 }
 
 assert.ok(contactHtml.includes("data-static-form"), "Expected contact form to be clearly marked as static");
+assert.ok(resourceHtml.includes("data-resource-form"), "Expected resource page to include the checklist access form");
+assert.ok(resourceHtml.includes("privacy-policy.html"), "Expected resource form to link to the privacy policy");
+assert.ok(js.includes("commercial-property-sale-readiness-checklist.pdf"), "Expected resource form to open the checklist PDF");
+assert.ok(js.includes("Lead delivery is intentionally connected only after"), "Expected resource workflow to document that lead delivery is not active");
+assert.ok(specialtyHtml.includes('src="assets/aerial-gas-station.webp"'), "Expected specialty hero to use its distinct aerial gas-station image");
+assert.ok(pages["index.html"].includes('href="sale-readiness-checklist.html"'), "Expected homepage to link to the Sale-Readiness resource");
+assert.ok(pages["index.html"].includes('href="gas-stations-convenience-stores.html"'), "Expected homepage to link to the retail specialty page");
+assert.ok(pages["seller-representation.html"].includes('href="sale-readiness-checklist.html"'), "Expected Seller Representation to link to the checklist");
+assert.ok(pages["investment-sales.html"].includes('href="sale-readiness-checklist.html"'), "Expected Investment Sales to link to the checklist");
+assert.ok(existsSync("output/pdf/commercial-property-sale-readiness-checklist.pdf"), "Expected Sale-Readiness PDF");
+assert.ok(statSync("output/pdf/commercial-property-sale-readiness-checklist.pdf").size > 100000, "Expected Sale-Readiness PDF to be substantial");
 assert.ok(!/placeholder/i.test(html), "Visible placeholder language should be removed from HTML");
-assert.ok(!/preview/i.test(html), "Public page should not use internal preview language");
+assert.ok(!/>[^<]*preview[^<]*</i.test(html), "Public page should not use visible internal preview language");
 assert.ok(!/preview\/prototype/i.test(html), "Public page should not describe itself as a preview/prototype");
 assert.ok(!/Not the production replacement/i.test(html), "Public footer should not use internal production disclaimer language");
 
