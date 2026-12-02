@@ -2381,8 +2381,7 @@ textarea:focus {
 }
 
 .about-story-visual {
-  position: sticky;
-  top: calc(var(--header-height) + 28px);
+  position: static;
   margin: 0;
 }
 
