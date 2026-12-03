@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=30">
+    <link rel="stylesheet" href="styles.css?v=31">
   </head>
   <body class="resource-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -60,28 +60,37 @@
           </div>
 
           <form class="resource-capture-form reveal" data-resource-form style="--reveal-delay:.1s">
-            <p class="eyebrow">Complimentary Download</p>
-            <h2>Get the checklist.</h2>
-            <p>Use it on screen as a fillable PDF or print it for an ownership discussion.</p>
+            <div class="resource-form-heading">
+              <p class="eyebrow">Complimentary Owner Resource</p>
+              <h2>Get the checklist.</h2>
+              <p>Use it on screen as a fillable PDF or print it for an ownership discussion.</p>
+              <div class="resource-form-details"><span><strong>7</strong> concise pages</span><span>Fillable PDF</span><span>Immediate access</span></div>
+            </div>
             <input class="form-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="formType" value="resource">
-            <label>First name<input type="text" name="firstName" autocomplete="given-name" required></label>
-            <label>Email address<input type="email" name="email" autocomplete="email" required></label>
-            <div class="resource-form-row">
-              <label>Property type
-                <select name="propertyType">
-                  <option value="">Select one</option>
-                  <option>Gas station / convenience store</option><option>Strip center / retail</option><option>Office</option><option>Industrial</option><option>Multifamily</option><option>Land</option><option>Other commercial</option>
-                </select>
-              </label>
-              <label>Potential timing
-                <select name="timeline"><option value="">Select one</option><option>Exploring options</option><option>Within 12 months</option><option>Within 3-6 months</option><option>As soon as practical</option></select>
-              </label>
+            <div class="resource-form-fields">
+              <div class="resource-form-row">
+                <label>First name<input type="text" name="firstName" autocomplete="given-name" required></label>
+                <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+              </div>
+              <div class="resource-form-row">
+                <label>Property type
+                  <select name="propertyType">
+                    <option value="">Select one</option>
+                    <option>Gas station / convenience store</option><option>Strip center / retail</option><option>Office</option><option>Industrial</option><option>Multifamily</option><option>Land</option><option>Other commercial</option>
+                  </select>
+                </label>
+                <label>Potential timing
+                  <select name="timeline"><option value="">Select one</option><option>Exploring options</option><option>Within 12 months</option><option>Within 3-6 months</option><option>As soon as practical</option></select>
+                </label>
+              </div>
             </div>
-            <label class="form-consent"><input type="checkbox" name="privacyAcknowledged" required><span>I have read the <a href="privacy-policy.html">Privacy Policy</a> and agree to receive this requested resource and a response about my inquiry.</span></label>
-            <button class="button primary" type="submit">Get the Checklist</button>
-            <p class="resource-form-privacy">This resource is educational and is not an appraisal or opinion of value.</p>
-            <p class="resource-form-status" aria-live="polite"></p>
+            <div class="resource-form-submit">
+              <label class="form-consent"><input type="checkbox" name="privacyAcknowledged" required><span>I have read the <a href="privacy-policy.html">Privacy Policy</a> and agree to receive this requested resource and a response about my inquiry.</span></label>
+              <button class="button primary" type="submit">Get the Checklist</button>
+              <p class="resource-form-privacy">Educational resource only; not an appraisal or opinion of value.</p>
+              <p class="resource-form-status" aria-live="polite"></p>
+            </div>
           </form>
         </div>
       </section>

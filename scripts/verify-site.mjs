@@ -119,7 +119,7 @@ const requiredText = [
   "Send Max the basics.",
   "Send Inquiry",
   "Estimated value",
-  "Your information will be sent securely to The Magellan Group.",
+  "Sent securely. This form does not create a brokerage or advisory relationship.",
   "max@ccim.net",
   "Office: (866) 724-2629",
   "1914 Exeter Rd., Suite 3",
@@ -312,6 +312,9 @@ assert.ok(existsSync("api/contact.mjs"), "Expected Vercel contact function");
 const contactApi = readFileSync("api/contact.mjs", "utf8");
 assert.ok(contactApi.includes("RESEND_API_KEY"), "Expected contact function to use the server-side email credential");
 assert.ok(contactApi.includes("CONTACT_TO_EMAIL"), "Expected contact recipient to be environment-configurable");
+assert.ok(contactApi.includes("/emails/batch"), "Expected contact function to send internal and visitor emails together");
+assert.ok(contactApi.includes("We received your inquiry | The Magellan Group"), "Expected branded visitor confirmation email");
+assert.ok(contactApi.includes("Download the Checklist"), "Expected checklist confirmation email to include its download action");
 assert.ok(pages["privacy-policy.html"].includes("Effective date:</strong> December 3, 2026"), "Expected launch-dated privacy policy");
 assert.ok(pages["terms-conditions.html"].includes("Effective date:</strong> December 3, 2026"), "Expected launch-dated terms");
 assert.ok(specialtyHtml.includes('src="assets/aerial-gas-station.webp"'), "Expected specialty hero to use its distinct aerial gas-station image");

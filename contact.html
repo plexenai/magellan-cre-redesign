@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=30">
+    <link rel="stylesheet" href="styles.css?v=31">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -85,61 +85,80 @@
               <p class="eyebrow">Qualified Commercial Inquiry</p>
               <h2>Send Max the basics.</h2>
               <p>Share enough detail for Max to understand the property, timing, and whether the opportunity is a fit.</p>
+              <div class="form-trust-list" aria-label="Inquiry expectations">
+                <span>Confidential first review</span>
+                <span>Direct, candid response</span>
+              </div>
             </div>
             <input class="form-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="formType" value="contact">
-            <div class="form-grid">
-              <label>Full name<input type="text" name="name" autocomplete="name" required></label>
-              <label>Email<input type="email" name="email" autocomplete="email" required></label>
-              <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
-              <label>I am a<select name="role">
-                <option value="">Choose one</option>
-                <option>Owner or seller</option>
-                <option>Investor or buyer</option>
-                <option>Borrower</option>
-                <option>Tenant</option>
-                <option>Broker or referral partner</option>
-                <option>Other</option>
-              </select></label>
-              <label>Inquiry type<select name="subject" required>
-                <option value="">Choose one</option>
-                <option>Property sale</option>
-                <option>Property purchase</option>
-                <option>Lease or tenant need</option>
-                <option>Loan packaging</option>
-                <option>Property management</option>
-                <option>Referral or partnership</option>
-              </select></label>
-              <label>Property type<select name="dealType">
-                <option value="">Choose one</option>
-                <option>Gas station / convenience store</option>
-                <option>Strip center / retail</option>
-                <option>Office or industrial</option>
-                <option>Land or development</option>
-                <option>Business sale</option>
-                <option>Other commercial property</option>
-              </select></label>
-              <label>Location<input type="text" name="location" autocomplete="address-level2"></label>
-              <label>Estimated value<select name="value">
-                <option value="">Choose range</option>
-                <option>Under $500K</option>
-                <option>$500K-$1M</option>
-                <option>$1M-$5M</option>
-                <option>$5M+</option>
-                <option>Not sure yet</option>
-              </select></label>
-              <label>Timeline<select name="timeline">
-                <option value="">Choose timing</option>
-                <option>Now / active need</option>
-                <option>30-90 days</option>
-                <option>3-6 months</option>
-                <option>Planning ahead</option>
-              </select></label>
-              <label class="full-span">Message<textarea name="message" rows="6" placeholder="Tell Max what you are trying to accomplish, key facts, and any known property details."></textarea></label>
+            <fieldset class="form-section">
+              <legend class="form-section-heading"><span>01</span><strong>Contact details</strong><small>How Max can reach you</small></legend>
+              <div class="form-grid">
+                <label>Full name<input type="text" name="name" autocomplete="name" required></label>
+                <label>Email<input type="email" name="email" autocomplete="email" required></label>
+                <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+                <label>I am a<select name="role">
+                  <option value="">Choose one</option>
+                  <option>Owner or seller</option>
+                  <option>Investor or buyer</option>
+                  <option>Borrower</option>
+                  <option>Tenant</option>
+                  <option>Broker or referral partner</option>
+                  <option>Other</option>
+                </select></label>
+              </div>
+            </fieldset>
+            <fieldset class="form-section">
+              <legend class="form-section-heading"><span>02</span><strong>Property and timing</strong><small>The commercial opportunity at a glance</small></legend>
+              <div class="form-grid">
+                <label>Inquiry type<select name="subject" required>
+                  <option value="">Choose one</option>
+                  <option>Property sale</option>
+                  <option>Property purchase</option>
+                  <option>Lease or tenant need</option>
+                  <option>Loan packaging</option>
+                  <option>Property management</option>
+                  <option>Referral or partnership</option>
+                </select></label>
+                <label>Property type<select name="dealType">
+                  <option value="">Choose one</option>
+                  <option>Gas station / convenience store</option>
+                  <option>Strip center / retail</option>
+                  <option>Office or industrial</option>
+                  <option>Land or development</option>
+                  <option>Business sale</option>
+                  <option>Other commercial property</option>
+                </select></label>
+                <label>Location<input type="text" name="location" autocomplete="address-level2"></label>
+                <label>Estimated value<select name="value">
+                  <option value="">Choose range</option>
+                  <option>Under $500K</option>
+                  <option>$500K-$1M</option>
+                  <option>$1M-$5M</option>
+                  <option>$5M+</option>
+                  <option>Not sure yet</option>
+                </select></label>
+                <label>Timeline<select name="timeline">
+                  <option value="">Choose timing</option>
+                  <option>Now / active need</option>
+                  <option>30-90 days</option>
+                  <option>3-6 months</option>
+                  <option>Planning ahead</option>
+                </select></label>
+              </div>
+            </fieldset>
+            <fieldset class="form-section">
+              <legend class="form-section-heading"><span>03</span><strong>What should Max know?</strong><small>Key facts, goals, or complications</small></legend>
+              <label><span class="visually-hidden">Message</span><textarea name="message" rows="6" placeholder="Tell Max what you are trying to accomplish, key facts, and any known property details."></textarea></label>
+            </fieldset>
+            <div class="form-submit-panel">
+              <label class="form-consent"><input type="checkbox" name="privacyAcknowledged" required><span>I have read the <a href="privacy-policy.html">Privacy Policy</a> and understand that my information will be used to respond to this inquiry.</span></label>
+              <div class="form-submit-actions">
+                <button class="button primary" type="submit">Send Inquiry</button>
+                <p class="form-note" data-form-status aria-live="polite">Sent securely. This form does not create a brokerage or advisory relationship.</p>
+              </div>
             </div>
-            <label class="form-consent"><input type="checkbox" name="privacyAcknowledged" required><span>I have read the <a href="privacy-policy.html">Privacy Policy</a> and understand that my information will be used to respond to this inquiry.</span></label>
-            <button class="button primary" type="submit">Send Inquiry</button>
-            <p class="form-note" data-form-status aria-live="polite">Your information will be sent securely to The Magellan Group. Submitting this form does not create a brokerage or advisory relationship.</p>
           </form>
         </div>
       </section>
