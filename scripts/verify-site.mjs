@@ -119,7 +119,7 @@ const requiredText = [
   "Send Max the basics.",
   "Send Inquiry",
   "Estimated value",
-  "Submitting opens your email app with the details addressed to max@ccim.net.",
+  "Your information will be sent securely to The Magellan Group.",
   "max@ccim.net",
   "Office: (866) 724-2629",
   "1914 Exeter Rd., Suite 3",
@@ -299,11 +299,21 @@ for (const name of requiredFormNames) {
   assert.ok(contactHtml.includes(`name="${name}"`), `Expected contact form field name="${name}"`);
 }
 
-assert.ok(contactHtml.includes("data-static-form"), "Expected contact form to be clearly marked as static");
+assert.ok(contactHtml.includes("data-inquiry-form"), "Expected contact page to include the live inquiry form");
+assert.ok(contactHtml.includes('name="formType" value="contact"'), "Expected contact form type marker");
+assert.ok(contactHtml.includes('name="privacyAcknowledged"'), "Expected contact form privacy acknowledgement");
 assert.ok(resourceHtml.includes("data-resource-form"), "Expected resource page to include the checklist access form");
+assert.ok(resourceHtml.includes('name="formType" value="resource"'), "Expected resource form type marker");
+assert.ok(resourceHtml.includes('name="privacyAcknowledged"'), "Expected resource form privacy acknowledgement");
 assert.ok(resourceHtml.includes("privacy-policy.html"), "Expected resource form to link to the privacy policy");
 assert.ok(js.includes("commercial-property-sale-readiness-checklist.pdf"), "Expected resource form to open the checklist PDF");
-assert.ok(js.includes("Lead delivery is intentionally connected only after"), "Expected resource workflow to document that lead delivery is not active");
+assert.ok(js.includes('fetch("/api/contact"'), "Expected forms to use the server-side contact endpoint");
+assert.ok(existsSync("api/contact.mjs"), "Expected Vercel contact function");
+const contactApi = readFileSync("api/contact.mjs", "utf8");
+assert.ok(contactApi.includes("RESEND_API_KEY"), "Expected contact function to use the server-side email credential");
+assert.ok(contactApi.includes("CONTACT_TO_EMAIL"), "Expected contact recipient to be environment-configurable");
+assert.ok(pages["privacy-policy.html"].includes("Effective date:</strong> December 3, 2026"), "Expected launch-dated privacy policy");
+assert.ok(pages["terms-conditions.html"].includes("Effective date:</strong> December 3, 2026"), "Expected launch-dated terms");
 assert.ok(specialtyHtml.includes('src="assets/aerial-gas-station.webp"'), "Expected specialty hero to use its distinct aerial gas-station image");
 assert.ok(pages["index.html"].includes('href="sale-readiness-checklist.html"'), "Expected homepage to link to the Sale-Readiness resource");
 assert.ok(pages["index.html"].includes('href="gas-stations-convenience-stores.html"'), "Expected homepage to link to the retail specialty page");

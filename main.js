@@ -62,59 +62,70 @@
     year.textContent = new Date().getFullYear();
   }
 
-  // Contact form -> opens the visitor's email app addressed to Max
-  var form = document.querySelector(".inquiry-form");
-  if (form) {
-    form.addEventListener("submit", function (event) {
+  function connectForm(form, options) {
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
-      var get = function (name) {
-        var field = form.querySelector('[name="' + name + '"]');
-        return field && field.value ? field.value.trim() : "";
-      };
-      var fieldLabels = {
-        name: "Name",
-        email: "Email",
-        phone: "Phone",
-        role: "I am a",
-        subject: "Inquiry type",
-        dealType: "Property type",
-        location: "Location",
-        value: "Estimated value",
-        timeline: "Timeline",
-      };
-      var lines = Object.keys(fieldLabels)
-        .map(function (name) {
-          var value = get(name);
-          return value ? fieldLabels[name] + ": " + value : "";
-        })
-        .filter(Boolean);
-      if (get("message")) {
-        lines.push("", get("message"));
+      if (!form.reportValidity()) return;
+
+      var button = form.querySelector('button[type="submit"]');
+      var status = form.querySelector(options.statusSelector);
+      var originalLabel = button ? button.textContent : "";
+      var payload = Object.fromEntries(new FormData(form).entries());
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = options.pendingLabel;
       }
-      var subject = get("subject") || "Commercial inquiry from " + (get("name") || "magellancre.com");
-      window.location.href =
-        "mailto:max@ccim.net?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(lines.join("\n"));
-      var note = form.querySelector(".form-note");
-      if (note) {
-        note.textContent =
-          "Your email app should open with the details filled in. If it does not, email max@ccim.net directly.";
+      if (status) {
+        status.classList.remove("is-success", "is-error");
+        status.textContent = options.pendingMessage;
+      }
+
+      try {
+        var response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        var result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.message || "Unable to submit the form.");
+
+        if (status) {
+          status.classList.add("is-success");
+          status.textContent = result.message;
+        }
+        form.reset();
+        if (options.downloadUrl) {
+          window.open(options.downloadUrl, "_blank", "noopener");
+        }
+      } catch (error) {
+        if (status) {
+          status.classList.add("is-error");
+          status.textContent = error.message || options.errorMessage;
+        }
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }
       }
     });
   }
 
-  // Resource preview: validate the form, then open the fillable checklist.
-  // Lead delivery is intentionally connected only after the client approves its destination.
-  var resourceForm = document.querySelector("[data-resource-form]");
-  if (resourceForm) {
-    resourceForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!resourceForm.reportValidity()) return;
-      var status = resourceForm.querySelector(".resource-form-status");
-      if (status) status.textContent = "Your checklist is ready.";
-      window.open("output/pdf/commercial-property-sale-readiness-checklist.pdf", "_blank", "noopener");
-    });
-  }
+  connectForm(document.querySelector("[data-inquiry-form]"), {
+    statusSelector: "[data-form-status]",
+    pendingLabel: "Sending...",
+    pendingMessage: "Sending your inquiry securely...",
+    errorMessage: "We could not deliver your inquiry. Please email max@ccim.net or call (901) 606-4941.",
+  });
+
+  connectForm(document.querySelector("[data-resource-form]"), {
+    statusSelector: ".resource-form-status",
+    pendingLabel: "Preparing...",
+    pendingMessage: "Preparing your checklist...",
+    errorMessage: "We could not process your request. Please email max@ccim.net or call (901) 606-4941.",
+    downloadUrl: "output/pdf/commercial-property-sale-readiness-checklist.pdf",
+  });
 })();

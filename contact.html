@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=28">
+    <link rel="stylesheet" href="styles.css?v=29">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -79,12 +79,14 @@
               <dt>Availability</dt><dd>Monday – Friday, 8am – 6pm CST</dd>
             </dl>
           </aside>
-          <form class="inquiry-form reveal visible" data-static-form>
+          <form class="inquiry-form reveal visible" data-inquiry-form>
             <div class="form-intro">
               <p class="eyebrow">Qualified Commercial Inquiry</p>
               <h2>Send Max the basics.</h2>
               <p>Share enough detail for Max to understand the property, timing, and whether the opportunity is a fit.</p>
             </div>
+            <input class="form-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="formType" value="contact">
             <div class="form-grid">
               <label>Full name<input type="text" name="name" autocomplete="name" required></label>
               <label>Email<input type="email" name="email" autocomplete="email" required></label>
@@ -134,8 +136,9 @@
               </select></label>
               <label class="full-span">Message<textarea name="message" rows="6" placeholder="Tell Max what you are trying to accomplish, key facts, and any known property details."></textarea></label>
             </div>
+            <label class="form-consent"><input type="checkbox" name="privacyAcknowledged" required><span>I have read the <a href="privacy-policy.html">Privacy Policy</a> and understand that my information will be used to respond to this inquiry.</span></label>
             <button class="button primary" type="submit">Send Inquiry</button>
-            <p class="form-note">Submitting opens your email app with the details addressed to max@ccim.net.</p>
+            <p class="form-note" data-form-status aria-live="polite">Your information will be sent securely to The Magellan Group. Submitting this form does not create a brokerage or advisory relationship.</p>
           </form>
         </div>
       </section>
@@ -188,6 +191,6 @@
         </span>
       </div>
     </footer>
-    <script src="main.js?v=5" defer></script>
+    <script src="main.js?v=7" defer></script>
   </body>
 </html>
