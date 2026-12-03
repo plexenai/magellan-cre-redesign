@@ -1247,6 +1247,18 @@ textarea:focus {
   font-weight: 700;
 }
 
+.contact-route-hero .button.ghost {
+  border-color: rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+.contact-route-hero .button.ghost:hover {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--gold-light);
+}
+
 .inquiry-form button:disabled,
 .resource-capture-form button:disabled {
   cursor: wait;
